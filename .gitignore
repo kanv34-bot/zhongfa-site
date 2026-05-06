@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # Large video files - upload separately
 public/videos/
+.vercel
