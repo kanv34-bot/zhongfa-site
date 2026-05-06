@@ -57,20 +57,22 @@ const videos = [
   <section class="py-16 md:py-20">
     <div class="max-w-content mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {videos.map((video) => (
+        {videos.map((video, idx) => (
           <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover-card">
-            <div class="aspect-video bg-gray-900 relative group">
-              <video
-                class="w-full h-full object-contain cursor-pointer"
-                controls
-                preload="metadata"
-                poster="/images/video-poster.svg"
-              >
-                <source src={`/videos/${encodeURI(video.file)}`} type="video/mp4" />
-              </video>
-            </div>
-            <div class="p-4">
-              <h3 class="font-semibold text-gray-800">{lang === 'en' ? video.name : video.nameCn}</h3>
+            <!-- Click to load video -->
+            <div
+              class="video-thumb aspect-video bg-gray-800 relative flex items-center justify-center cursor-pointer group"
+              data-src={`/videos/${encodeURI(video.file)}`}
+            >
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              <div class="w-16 h-16 rounded-full bg-accent/90 flex items-center justify-center group-hover:bg-accent transition-colors z-10">
+                <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                </svg>
+              </div>
+              <span class="absolute bottom-3 left-3 text-white text-sm font-medium z-10">
+                {lang === 'en' ? video.name : video.nameCn}
+              </span>
             </div>
           </div>
         ))}
@@ -78,3 +80,19 @@ const videos = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Click-to-load video
+  document.querySelectorAll('.video-thumb').forEach(el => {
+    el.addEventListener('click', () => {
+      const src = el.dataset.src;
+      if (!src || el.querySelector('video')) return;
+      const video = document.createElement('video');
+      video.className = 'w-full h-full absolute inset-0 object-contain bg-black';
+      video.controls = true;
+      video.autoplay = true;
+      video.innerHTML = `<source src="${src}" type="video/mp4">`;
+      el.appendChild(video);
+    });
+  });
+</script>
