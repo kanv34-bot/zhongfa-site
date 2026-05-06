@@ -1,0 +1,114 @@
+---
+import { useTranslations, type Lang } from '../utils/i18n';
+
+export interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const { t } = useTranslations(lang);
+
+const navItems = [
+  { href: `/${lang}/`, label: t('nav.home') },
+  { href: `/${lang}/products`, label: t('nav.products') },
+  { href: `/${lang}/video`, label: t('nav.video') },
+  { href: `/${lang}/blog`, label: t('nav.blog') },
+  { href: `/${lang}/about`, label: t('nav.about') },
+  { href: `/${lang}/contact`, label: t('nav.contact') },
+];
+
+function isActive(href: string): boolean {
+  if (href === `/${lang}/`) return currentPath === href;
+  return currentPath.startsWith(href);
+}
+
+const otherLang = lang === 'en' ? 'zh' : 'en';
+const otherPath = currentPath.replace(`/${lang}`, `/${otherLang}`);
+---
+
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-content mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href={`/${lang}/`} class="flex-shrink-0">
+        <img src="/images/logo.png" alt="ZHONGFA" class="h-12 w-auto" width="140" height="49" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
+              isActive(item.href)
+                ? 'text-accent bg-orange-50'
+                : 'text-gray-700 hover:text-accent hover:bg-gray-50'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Right side: Language switch + Quote button -->
+      <div class="flex items-center gap-3">
+        <!-- Language switch -->
+        <a
+          href={otherPath}
+          class="text-sm font-medium text-gray-500 hover:text-accent transition-colors px-2 py-1 rounded border border-gray-200 hover:border-accent"
+        >
+          {lang === 'en' ? '中文' : 'EN'}
+        </a>
+
+        <!-- Get A Quote -->
+        <a
+          href={`/${lang}/contact`}
+          class="hidden sm:inline-flex bg-accent text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent-hover transition-colors"
+        >
+          {t('nav.quote')}
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="menu-toggle" class="lg:hidden p-2 text-gray-600 hover:text-accent" aria-label={t('common.menu')}>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white">
+    <div class="px-4 py-3 space-y-1">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+            isActive(item.href)
+              ? 'text-accent bg-orange-50'
+              : 'text-gray-700 hover:text-accent hover:bg-gray-50'
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={`/${lang}/contact`}
+        class="block text-center bg-accent text-white px-4 py-2.5 rounded-lg text-sm font-semibold mt-2"
+      >
+        {t('nav.quote')}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.getElementById('menu-toggle')?.addEventListener('click', () => {
+    const menu = document.getElementById('mobile-menu');
+    if (menu) {
+      menu.classList.toggle('hidden');
+    }
+  });
+</script>

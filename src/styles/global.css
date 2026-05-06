@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1a365d;
+  --color-primary-dark: #0f1f3a;
+  --color-accent: #d48113;
+  --color-accent-hover: #b86d0f;
+  --color-bg-light: #f8f9fa;
+  --font-family-sans: "Open Sans", system-ui, sans-serif;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Slider */
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.slider-dot.active {
+  background: white;
+  transform: scale(1.2);
+}
+
+/* FAQ */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+.faq-answer.open {
+  max-height: 500px;
+}
+
+/* Card hover */
+.hover-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Image aspect ratio */
+.product-thumb {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}

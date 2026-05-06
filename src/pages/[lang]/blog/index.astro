@@ -1,0 +1,51 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+import { useTranslations, type Lang } from '../../../utils/i18n';
+import { getCollection } from 'astro:content';
+
+const lang = Astro.params.lang as Lang;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/blog`;
+
+const allPosts = await getCollection('blog');
+const posts = allPosts.filter((entry) => entry.id.startsWith(`${lang}/`));
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout lang={lang} title={t('blog.title')} description={t('blog.description')} currentPath={currentPath}>
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t('blog.title')}</h1>
+      <p class="text-xl text-gray-200 max-w-2xl">{t('blog.description')}</p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      {posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {posts.map((post) => (
+            <BlogCard
+              lang={lang}
+              slug={post.id.replace(/\.md$/, '').replace(`${lang}/`, '')}
+              title={post.data.title}
+              description={post.data.description}
+              date={post.data.date.toISOString().split('T')[0]}
+              category={post.data.category}
+              image={post.data.image}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20 text-gray-400">
+          <p class="text-lg">{t('blog.no_posts')}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

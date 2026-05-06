@@ -1,0 +1,78 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { useTranslations, type Lang } from '../../../utils/i18n';
+import { getCollection } from 'astro:content';
+
+const lang = Astro.params.lang as Lang;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/products`;
+
+// Get all products for this language
+const allProducts = await getCollection('products');
+const products = allProducts.filter((entry) => entry.id.startsWith(`${lang}/`));
+
+const categories = [...new Set(products.map((p) => p.data.category))].filter(Boolean);
+---
+
+<BaseLayout lang={lang} title={t('products.title')} description={t('products.description')} currentPath={currentPath}>
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t('products.title')}</h1>
+      <p class="text-xl text-gray-200 max-w-2xl">{t('products.description')}</p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <!-- Categories Filter -->
+      <div class="flex flex-wrap gap-2 mb-10">
+        <a
+          href={`/${lang}/products`}
+          class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            !Astro.url.searchParams.get('category')
+              ? 'bg-accent text-white'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          }`}
+        >
+          {t('products.all')}
+        </a>
+        {categories.map((cat) => (
+          <a
+            href={`/${lang}/products?category=${encodeURIComponent(cat)}`}
+            class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+              Astro.url.searchParams.get('category') === cat
+                ? 'bg-accent text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }`}
+          >
+            {cat}
+          </a>
+        ))}
+      </div>
+
+      <!-- Product Grid -->
+      {products.length > 0 ? (
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+          {products.map((product) => (
+            <ProductCard
+              lang={lang}
+              slug={product.id.replace(/\.md$/, '').replace(`${lang}/`, '')}
+              name={product.data.title}
+              image={product.data.image}
+              category={product.data.category}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20 text-gray-400">
+          <p class="text-lg">{t('products.no_products')}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

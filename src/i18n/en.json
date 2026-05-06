@@ -1,0 +1,108 @@
+{
+  "site": {
+    "title": "ZHONGFA - Ergonomic Chair Manufacturer",
+    "description": "Foshan Zhongfayijia Furniture Co., Ltd. is the leading office chairs manufacturer of all types of ergonomic office chairs."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "products": "Products",
+    "contact": "Contact Us",
+    "video": "Product Video",
+    "blog": "Blog",
+    "quote": "Get A Quote"
+  },
+  "home": {
+    "hero_title": "Your Ergonomic Chair Specialist",
+    "hero_desc": "Leading manufacturer of ergonomic office chairs, providing comfort and support for your workplace.",
+    "learn_more": "Learn More",
+    "featured_title": "Our Products",
+    "featured_desc": "Discover our wide range of ergonomic chairs designed for every need.",
+    "view_all": "View All Products",
+    "latest_blog": "Latest Articles",
+    "faq_title": "Frequently Asked Questions",
+    "contact_title": "Get In Touch",
+    "contact_desc": "Have questions? Contact us today for a quote."
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Foshan Zhongfayijia Furniture Co., Ltd. is the leading office chairs manufacturer of all types of office chairs.",
+    "detail": "Located in Foshan City, Guangdong, China, we specialize in designing and manufacturing high-quality ergonomic chairs that combine comfort, durability, and style. With years of experience in the industry, we serve clients worldwide with innovative seating solutions."
+  },
+  "products": {
+    "title": "Products",
+    "description": "Browse our complete range of ergonomic chairs",
+    "all": "All",
+    "categories": "Categories",
+    "view_detail": "View Detail",
+    "inquiry": "Inquire Now",
+    "specs": "Specifications",
+    "related": "Related Products",
+    "no_products": "No products found"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Get in touch with us for inquiries or quotes",
+    "name": "First Name",
+    "email": "Email",
+    "phone": "Phone",
+    "job_title": "Job Title",
+    "message": "Message",
+    "submit": "Submit",
+    "success": "Thank you! Your message has been sent.",
+    "address": "NO.13 Nankeng Hebai Industrial Road, Longjiang Town, Shunde Area, Foshan City, Guangdong, China"
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Latest articles about ergonomic chairs and office solutions",
+    "read_more": "Read More",
+    "categories": "Categories",
+    "no_posts": "No articles yet"
+  },
+  "video": {
+    "title": "Product Video",
+    "description": "Watch our products in action"
+  },
+  "footer": {
+    "quick_links": "Quick Links",
+    "products_title": "Products",
+    "contact_info": "Contact Info",
+    "email": "brige_liao@zhongfachair.com",
+    "phone": "+86-13549962267",
+    "copyright": "© 2024, Official ZHONGFA Store",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions"
+  },
+  "common": {
+    "language": "Language",
+    "search": "Search",
+    "close": "Close",
+    "menu": "Menu"
+  },
+  "faq": [
+    {
+      "q": "What are the health benefits of ergonomic chairs?",
+      "a": "Ergonomic chairs provide proper lumbar support, promote better posture, reduce back pain, and improve circulation. They are designed to support the natural curve of your spine and reduce strain on your neck and shoulders."
+    },
+    {
+      "q": "How do I choose the right ergonomic chair for myself?",
+      "a": "Consider factors like adjustability (height, armrests, lumbar support), seat depth and width, material breathability, and your specific work needs. We recommend trying chairs that match your body type and work habits."
+    },
+    {
+      "q": "How often should an ergonomic chair be replaced?",
+      "a": "High-quality ergonomic chairs typically last 5-10 years with proper maintenance. Signs it's time to replace include worn-out cushioning, malfunctioning adjustment mechanisms, or visible damage to the frame."
+    },
+    {
+      "q": "Is it necessary to pair an ergonomic chair with a standing desk?",
+      "a": "While not necessary, pairing an ergonomic chair with a standing desk allows you to alternate between sitting and standing throughout the day, which can improve circulation and reduce fatigue."
+    },
+    {
+      "q": "Why is there such a wide range in prices for ergonomic chairs?",
+      "a": "Price differences reflect build quality, materials used, adjustment features, brand reputation, and certification standards. Higher-priced chairs typically offer better durability, more adjustments, and superior ergonomic design."
+    },
+    {
+      "q": "How does an ergonomic chair differ from a regular office chair?",
+      "a": "Ergonomic chairs are designed with adjustable features that support proper posture and reduce strain, including lumbar support, adjustable armrests, seat depth adjustment, and tilt mechanisms. Regular office chairs lack these ergonomic features."
+    }
+  ]
+}

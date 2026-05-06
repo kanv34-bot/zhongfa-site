@@ -1,0 +1,145 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { useTranslations, type Lang } from '../../utils/i18n';
+
+const lang = Astro.params.lang as Lang;
+const { t, getFAQ } = useTranslations(lang);
+const currentPath = `/${lang}/`;
+const faqs = getFAQ(lang);
+
+// Featured products (first 8 from our product data)
+const featuredProducts = [
+  { slug: 'b31-luxury-ergonomic-full-mesh-chair', name: 'B31 Luxury Ergonomic Full Mesh Chair', image: '/images/products/b31.jpg', category: 'Ergonomic Chair' },
+  { slug: 'executive-office-chair', name: 'High Back Executive Office Chair', image: '/images/products/executive.jpg', category: 'Executive Chair' },
+  { slug: 'ergonomic-office-chair-large-adults', name: 'Ergonomic Chair for Large Adults', image: '/images/products/large.jpg', category: 'Ergonomic Chair' },
+  { slug: 'staff-office-chair', name: 'Comfortable Staff Office Chair', image: '/images/products/staff.jpg', category: 'Staff Chair' },
+];
+
+// Latest blog posts
+const latestPosts = [
+  { slug: 'how-to-choose-ergonomic-chair', title: lang === 'en' ? 'How to Choose the Right Ergonomic Chair' : '如何选择合适的人体工学椅', date: '2024-01-15', image: '/images/blog/ergonomic-guide.jpg' },
+];
+---
+
+<BaseLayout lang={lang} title={t('site.title')} description={t('site.description')} currentPath={currentPath}>
+  <!-- Hero Banner -->
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white overflow-hidden">
+    <div class="max-w-content mx-auto px-4 sm:px-6 py-20 md:py-28">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">{t('home.hero_title')}</h1>
+        <p class="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">{t('home.hero_desc')}</p>
+        <div class="flex flex-wrap gap-4">
+          <a href={`/${lang}/products`} class="inline-flex bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent-hover transition-colors text-lg">
+            {t('home.view_all')}
+          </a>
+          <a href={`/${lang}/about`} class="inline-flex border-2 border-white/30 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors text-lg">
+            {t('home.learn_more')}
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Decorative elements -->
+    <div class="absolute right-0 top-0 w-1/3 h-full opacity-10">
+      <div class="absolute right-10 top-10 w-40 h-40 rounded-full bg-white"></div>
+      <div class="absolute right-40 bottom-20 w-60 h-60 rounded-full bg-white"></div>
+    </div>
+  </section>
+
+  <!-- Feature: Your Ergonomic Chair Specialist -->
+  <section class="py-16 md:py-20 bg-bg-light">
+    <div class="max-w-content mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">{t('home.featured_title')}</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mb-12 text-lg">{t('home.featured_desc')}</p>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        {featuredProducts.slice(0, 4).map((product) => (
+          <ProductCard
+            lang={lang}
+            slug={product.slug}
+            name={product.name}
+            image={product.image}
+            category={product.category}
+          />
+        ))}
+      </div>
+
+      <div class="mt-10">
+        <a href={`/${lang}/products`} class="inline-flex bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-hover transition-colors">
+          {t('home.view_all')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-16 md:py-20 relative bg-cover bg-center bg-fixed" style="background-image: linear-gradient(rgba(26,54,93,0.85), rgba(26,54,93,0.85)), url('/images/banner/about-bg.jpg');">
+    <div class="max-w-content mx-auto px-4 sm:px-6 text-center text-white">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">{t('nav.about')}</h2>
+      <p class="text-lg text-gray-200 max-w-3xl mx-auto mb-8 leading-relaxed">{t('about.detail')}</p>
+      <a href={`/${lang}/about`} class="inline-flex border-2 border-white/40 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors">
+        {t('home.learn_more')}
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-primary mb-4">{t('home.faq_title')}</h2>
+      <p class="text-gray-500 text-center mb-10">{t('home.contact_desc')}</p>
+
+      <div class="space-y-3">
+        {faqs.slice(0, 4).map((faq, idx) => (
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button
+              class="faq-btn w-full text-left px-5 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
+              data-index={idx}
+            >
+              <span class="font-medium text-gray-800 pr-4">{faq.q}</span>
+              <svg class="w-4 h-4 flex-shrink-0 text-gray-400 transition-transform" data-icon={idx} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer" data-answer={idx}>
+              <div class="px-5 pb-4 text-gray-600 leading-relaxed">{faq.a}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="py-16 bg-bg-light">
+    <div class="max-w-content mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-3xl font-bold text-primary mb-4">{t('home.contact_title')}</h2>
+      <p class="text-gray-600 mb-8">{t('home.contact_desc')}</p>
+      <a href={`/${lang}/contact`} class="inline-flex bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-hover transition-colors text-lg">
+        {t('nav.contact')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = btn.dataset.index;
+      const answer = document.querySelector(`[data-answer="${idx}"]`);
+      const icon = document.querySelector(`[data-icon="${idx}"]`);
+      if (answer) {
+        answer.classList.toggle('open');
+      }
+      if (icon) {
+        icon.classList.toggle('rotate-180');
+      }
+    });
+  });
+</script>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../../utils/i18n';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => {
+    const id = post.id.replace(/\.md$/, '');
+    const [lang, ...slugParts] = id.split('/');
+    const slug = slugParts.join('/');
+    return {
+      params: { lang, slug },
+      props: { post },
+    };
+  });
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { post } = Astro.props;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/blog/${slug}`;
+
+const { data, body } = post;
+const formattedDate = data.date.toISOString().split('T')[0];
+---
+
+<BaseLayout lang={lang} title={data.title} description={data.description} currentPath={currentPath} type="article">
+  <!-- Breadcrumb -->
+  <section class="bg-bg-light border-b border-gray-200">
+    <div class="max-w-content mx-auto px-4 sm:px-6 py-3">
+      <nav class="flex items-center gap-2 text-sm text-gray-500">
+        <a href={`/${lang}/`} class="hover:text-accent">{lang === 'en' ? 'Home' : '首页'}</a>
+        <span>/</span>
+        <a href={`/${lang}/blog`} class="hover:text-accent">{t('blog.title')}</a>
+        <span>/</span>
+        <span class="text-gray-800">{data.title}</span>
+      </nav>
+    </div>
+  </section>
+
+  <article class="py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <header class="mb-8">
+        <div class="flex items-center gap-3 text-sm text-gray-500 mb-3">
+          {data.category && <span class="text-accent font-medium">{data.category}</span>}
+          <time datetime={formattedDate}>{formattedDate}</time>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-primary leading-tight">{data.title}</h1>
+      </header>
+
+      {data.image && (
+        <div class="aspect-video rounded-2xl overflow-hidden mb-8 bg-bg-light">
+          <img src={data.image} alt={data.title} class="w-full h-full object-cover" />
+        </div>
+      )}
+
+      <div class="prose prose-gray max-w-none">
+        {body}
+      </div>
+    </div>
+  </article>
+
+  <!-- Schema.org Article -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: data.title,
+    description: data.description,
+    image: data.image ? `https://zhongfachair.com${data.image}` : undefined,
+    datePublished: formattedDate,
+    dateModified: formattedDate,
+    author: {
+      "@type": "Organization",
+      name: "ZHONGFA",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ZHONGFA",
+    },
+  })} />
+</BaseLayout>

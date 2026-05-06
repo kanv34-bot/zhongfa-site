@@ -1,0 +1,39 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import { getCollection } from 'astro:content';
+import type { Lang } from '../../utils/i18n';
+
+const lang = Astro.params.lang as Lang;
+const site = 'https://zhongfachair.com';
+const link = `${site}/${lang}/blog/`;
+
+const allPosts = await getCollection('blog');
+const posts = allPosts.filter((entry) => entry.id.startsWith(`${lang}/`));
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>ZHONGFA - {lang === 'en' ? 'Blog' : '文章资讯'}</title>
+    <description>{lang === 'en' ? 'Latest articles about ergonomic chairs' : '人体工学椅最新资讯'}</description>
+    <link>{link}</link>
+    <language>{lang}</language>
+    <atom:link href={`${site}/${lang}/rss.xml`} rel="self" type="application/rss+xml" />
+    {posts.map((post) => {
+      const slug = post.id.replace(/\.md$/, '').replace(`${lang}/`, '');
+      return (
+      <item>
+        <title>{post.data.title}</title>
+        <description>{post.data.description}</description>
+        <link>{`${site}/${lang}/blog/${slug}`}</link>
+        <pubDate>{post.data.date.toUTCString()}</pubDate>
+        {post.data.category && <category>{post.data.category}</category>}
+        <guid>{`${site}/${lang}/blog/${slug}`}</guid>
+      </item>
+      );
+    })}
+  </channel>
+</rss>

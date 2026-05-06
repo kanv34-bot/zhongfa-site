@@ -1,0 +1,80 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../utils/i18n';
+
+const lang = Astro.params.lang as Lang;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/video`;
+
+const videos = [
+  { file: 'B15.mp4', name: 'B15', nameCn: 'B15' },
+  { file: 'B29.mp4', name: 'B29', nameCn: 'B29' },
+  { file: 'B31-新扶手-带衣架.mp4', name: 'B31 New Armrest', nameCn: 'B31 新扶手' },
+  { file: 'B35-大头-方锥脚.mp4', name: 'B35', nameCn: 'B35' },
+  { file: 'B36.mp4', name: 'B36', nameCn: 'B36' },
+  { file: 'B36-616扶手.mp4', name: 'B36 616 Armrest', nameCn: 'B36 616扶手' },
+  { file: 'B39.mp4', name: 'B39', nameCn: 'B39' },
+  { file: 'D78.mp4', name: 'D78', nameCn: 'D78' },
+  { file: 'D78-灰.mp4', name: 'D78 Grey', nameCn: 'D78 灰色' },
+  { file: 'D78-尼龙脚.mp4', name: 'D78 Nylon Base', nameCn: 'D78 尼龙脚' },
+  { file: 'D82.mp4', name: 'D82', nameCn: 'D82' },
+  { file: 'D82A.mp4', name: 'D82A', nameCn: 'D82A' },
+  { file: 'D82网座.mp4', name: 'D82 Mesh Seat', nameCn: 'D82 网座' },
+  { file: 'D86.mp4', name: 'D86', nameCn: 'D86' },
+  { file: 'D88-.mp4', name: 'D88', nameCn: 'D88' },
+  { file: 'E01-尼龙脚-固定轮.mp4', name: 'E01 Nylon Base', nameCn: 'E01 尼龙脚' },
+  { file: 'SE05.mp4', name: 'SE05', nameCn: 'SE05' },
+  { file: 'SM01.mp4', name: 'SM01', nameCn: 'SM01' },
+  { file: 'ZF01铝合金靠背.mp4', name: 'ZF01 Aluminum Back', nameCn: 'ZF01 铝合金靠背' },
+  { file: '5月20日3.mp4', name: 'Product Showcase 1', nameCn: '产品展示 1' },
+  { file: '5月20日5.mp4', name: 'Product Showcase 2', nameCn: '产品展示 2' },
+  { file: '5月20日6.mp4', name: 'Product Showcase 3', nameCn: '产品展示 3' },
+  { file: '7月14日.mp4', name: 'Product Display 1', nameCn: '产品展示 4' },
+  { file: '7月14日-1.mp4', name: 'Product Display 2', nameCn: '产品展示 5' },
+  { file: '7月14日-11.mp4', name: 'Product Display 3', nameCn: '产品展示 6' },
+  { file: '7月14日-12.mp4', name: 'Product Display 4', nameCn: '产品展示 7' },
+  { file: '7月4日-2.mp4', name: 'Chair Showcase 1', nameCn: '椅子展示 1' },
+  { file: '7月4日-3.mp4', name: 'Chair Showcase 2', nameCn: '椅子展示 2' },
+  { file: '7月4日-4.mp4', name: 'Chair Showcase 3', nameCn: '椅子展示 3' },
+  { file: '展会.mp4', name: 'Exhibition', nameCn: '展会' },
+  { file: '展厅展示.mp4', name: 'Showroom', nameCn: '展厅展示' },
+  { file: '装柜.mp4', name: 'Container Loading', nameCn: '装柜' },
+];
+---
+
+<BaseLayout lang={lang} title={t('video.title')} description={t('video.description')} currentPath={currentPath}>
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t('video.title')}</h1>
+      <p class="text-xl text-gray-200 max-w-2xl">{t('video.description')}</p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {videos.map((video) => (
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover-card">
+            <div class="aspect-video bg-gray-900 relative group">
+              <video
+                class="w-full h-full object-contain cursor-pointer"
+                controls
+                preload="metadata"
+                poster="/images/video-poster.svg"
+              >
+                <source src={`/videos/${encodeURI(video.file)}`} type="video/mp4" />
+              </video>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-800">{lang === 'en' ? video.name : video.nameCn}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

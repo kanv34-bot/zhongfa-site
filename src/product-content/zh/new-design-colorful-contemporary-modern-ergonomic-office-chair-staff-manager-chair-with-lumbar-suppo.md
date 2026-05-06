@@ -1,0 +1,48 @@
+---
+title: "New Design Colorful Contemporary Modern Ergonomic Office Chair Staff Manager ..."
+description: "New Design Colorful Contemporary Modern Ergonomic Office Chair Staff Manager Chair With Lumbar Support - 高品质人体工学办公椅制造商中发家具"
+image: "/images/products/new-design-colorful-contemporary-modern-ergonomic-office-chair-staff-manager-chair-with-lumbar-suppo.jpg"
+category: "New Arrival"
+featured: false
+specs:
+  - label: "Model Number"
+    value: "B36"
+  - label: "Material"
+    value: "mesh fabric, Injected foam, plywood, plastic, iron"
+  - label: "Functions"
+    value: "swivel, 2D adjustable headrest, seat height adjustable, 3D adjustable armrest, tilt, lock in several position, backrest reclinable, seat could be slided forward, etc."
+  - label: "Packing"
+    value: "CKD, 5 Layer Brown Paper Cartons"
+  - label: "Cubicle"
+    value: "0.17cbm/ctn"
+  - label: "Loading Quantity"
+    value: "1piece/ 1carton, one 20GP can load about 175PCS; one 40HC can load about 450PCS"
+  - label: "Loading Port"
+    value: "GUANGZHOU or FOSHAN, CHINA."
+  - label: "Production Time"
+    value: "7 to 45 days depends on different orders"
+  - label: "Product Name"
+    value: "B36"
+  - label: "Style"
+    value: "Hot sale"
+  - label: "Brand"
+    value: "NO"
+  - label: "Colour"
+    value: "Black, white, grey, orange, red, etc."
+  - label: "Texture"
+    value: "Smooth"
+  - label: "Place of Product"
+    value: "Guangdong Province,China"
+  - label: "Fabric"
+    value: "Good quality fabric"
+  - label: "Modes of packing"
+    value: "Packed in 5 layers"
+  - label: "Size"
+    value: "62*53*110-126 CM"
+  - label: "After sale service"
+    value: "3 years warranty"
+---
+
+# New Design Colorful Contemporary Modern Ergonomic Office Chair Staff Manager ...
+
+New Design Colorful Contemporary Modern Ergonomic Office Chair Staff Manager Chair With Lumbar Support - Model Number

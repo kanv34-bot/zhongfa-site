@@ -1,0 +1,52 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../utils/i18n';
+
+const lang = Astro.params.lang as Lang;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/terms`;
+---
+
+<BaseLayout lang={lang} title={t('footer.terms')} description={t('footer.terms')} currentPath={currentPath}>
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t('footer.terms')}</h1>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 prose prose-gray">
+      {lang === 'en' ? (
+        <>
+          <h2>Terms and Conditions</h2>
+          <p>These terms and conditions govern your use of the ZHONGFA website.</p>
+          <h3>Intellectual Property</h3>
+          <p>All content on this website, including text, images, logos, and product designs, is the property of Foshan Zhongfayijia Furniture Co., Ltd. and is protected by applicable intellectual property laws.</p>
+          <h3>Product Information</h3>
+          <p>We strive to provide accurate product descriptions and images. However, colors and specifications may vary slightly from what is displayed on your screen.</p>
+          <h3>Limitation of Liability</h3>
+          <p>ZHONGFA shall not be liable for any damages arising from the use or inability to use this website or our products.</p>
+          <h3>Contact</h3>
+          <p>For questions about these terms, please contact us at brige_liao@zhongfachair.com</p>
+        </>
+      ) : (
+        <>
+          <h2>条款与条件</h2>
+          <p>这些条款和条件适用于您使用中发家具网站的行为。</p>
+          <h3>知识产权</h3>
+          <p>本网站上的所有内容，包括文字、图片、标志和产品设计，均为佛山市中发一嘉家具有限公司的财产，受适用的知识产权法律保护。</p>
+          <h3>产品信息</h3>
+          <p>我们努力提供准确的产品描述和图片。但颜色和规格可能与您屏幕上显示的有细微差异。</p>
+          <h3>责任限制</h3>
+          <p>中发家具不对因使用或无法使用本网站或我们的产品而产生的任何损害承担责任。</p>
+          <h3>联系方式</h3>
+          <p>如有关于这些条款的问题，请联系：brige_liao@zhongfachair.com</p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

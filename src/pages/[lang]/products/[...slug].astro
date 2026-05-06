@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../../utils/i18n';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => {
+    // ID format: "en/b31-chair.md" -> lang="en", slug="b31-chair"
+    const id = product.id.replace(/\.md$/, '');
+    const [lang, ...slugParts] = id.split('/');
+    const slug = slugParts.join('/');
+    return {
+      params: { lang, slug },
+      props: { product },
+    };
+  });
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { product } = Astro.props;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/products/${slug}`;
+
+const { data } = product;
+---
+
+<BaseLayout lang={lang} title={data.title} description={data.description || data.title} currentPath={currentPath} type="product">
+  <!-- Breadcrumb -->
+  <section class="bg-bg-light border-b border-gray-200">
+    <div class="max-w-content mx-auto px-4 sm:px-6 py-3">
+      <nav class="flex items-center gap-2 text-sm text-gray-500">
+        <a href={`/${lang}/`} class="hover:text-accent">{lang === 'en' ? 'Home' : '首页'}</a>
+        <span>/</span>
+        <a href={`/${lang}/products`} class="hover:text-accent">{t('products.title')}</a>
+        <span>/</span>
+        <span class="text-gray-800">{data.title}</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="bg-bg-light rounded-2xl overflow-hidden">
+          <img src={data.image} alt={data.title} class="w-full h-auto object-cover product-thumb" />
+        </div>
+
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">{data.title}</h1>
+          {data.category && (
+            <span class="inline-block bg-orange-50 text-accent text-sm font-medium px-3 py-1 rounded-full mb-4">
+              {data.category}
+            </span>
+          )}
+          <p class="text-gray-600 leading-relaxed mb-6">{data.description}</p>
+
+          {data.specs && data.specs.length > 0 && (
+            <div class="mb-8">
+              <h2 class="text-lg font-bold text-primary mb-3">{t('products.specs')}</h2>
+              <div class="space-y-2">
+                {data.specs.map((spec: { label: string; value: string }) => (
+                  <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-gray-600 text-sm">{spec.label}</span>
+                    <span class="font-medium text-gray-800 text-sm">{spec.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <a
+            href={`/${lang}/contact`}
+            class="inline-flex bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-hover transition-colors text-lg"
+          >
+            {t('products.inquiry')}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: data.title,
+    description: data.description,
+    image: `https://zhongfachair.com${data.image}`,
+    category: data.category,
+    offers: { "@type": "Offer", availability: "https://schema.org/InStock", priceCurrency: "USD" },
+    brand: { "@type": "Brand", name: "ZHONGFA" },
+  })} />
+</BaseLayout>

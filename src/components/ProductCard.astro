@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../utils/i18n';
+
+export interface Props {
+  lang: Lang;
+  slug: string;
+  name: string;
+  image: string;
+  category: string;
+  price?: string;
+}
+
+const { lang, slug, name, image, category, price } = Astro.props;
+---
+
+<a href={`/${lang}/products/${slug}`} class="group block bg-white rounded-xl overflow-hidden shadow-sm hover-card border border-gray-100">
+  <div class="aspect-square bg-gray-50 overflow-hidden">
+    <img
+      src={image}
+      alt={name}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+  </div>
+  <div class="p-4">
+    <span class="text-xs text-accent font-medium uppercase tracking-wider">{category}</span>
+    <h3 class="font-semibold text-gray-800 mt-1 line-clamp-2 group-hover:text-accent transition-colors">
+      {name}
+    </h3>
+    {price && <p class="text-accent font-bold mt-2">{price}</p>}
+  </div>
+</a>

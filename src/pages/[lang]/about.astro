@@ -1,0 +1,79 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'zh' } }];
+}
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../../utils/i18n';
+
+const lang = Astro.params.lang as Lang;
+const { t } = useTranslations(lang);
+const currentPath = `/${lang}/about`;
+---
+
+<BaseLayout lang={lang} title={t('about.title')} description={t('about.description')} currentPath={currentPath}>
+  <!-- Hero -->
+  <section class="relative bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">{t('about.title')}</h1>
+      <p class="text-xl text-gray-200 max-w-2xl">{t('about.description')}</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-primary mb-6">{lang === 'en' ? 'Our Story' : '我们的故事'}</h2>
+          <p class="text-gray-600 leading-relaxed mb-6">{t('about.detail')}</p>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            {lang === 'en'
+              ? 'At ZHONGFA, we believe that comfort drives productivity. Our chairs are designed with the latest ergonomic research to ensure that every hour spent sitting is an hour well-supported.'
+              : '在中发家具，我们相信舒适驱动生产力。我们的椅子采用最新的人体工学研究设计，确保坐着的每一小时都得到良好支撑。'}
+          </p>
+          <div class="grid grid-cols-3 gap-6 mt-10">
+            {[
+              { num: lang === 'en' ? '10+' : '10+年', label: lang === 'en' ? 'Years Experience' : '行业经验' },
+              { num: '101+', label: lang === 'en' ? 'Products' : '产品种类' },
+              { num: lang === 'en' ? '50+' : '50+国', label: lang === 'en' ? 'Countries Served' : '服务国家' },
+            ].map((stat) => (
+              <div class="text-center">
+                <div class="text-3xl font-bold text-accent">{stat.num}</div>
+                <div class="text-sm text-gray-500 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="bg-bg-light rounded-2xl overflow-hidden aspect-[4/3]">
+          <img src="/images/about/workshop.jpg" alt="ZHONGFA Workshop" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Info -->
+  <section class="py-16 bg-bg-light">
+    <div class="max-w-content mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-bold text-primary text-center mb-10">{lang === 'en' ? 'Company Information' : '公司信息'}</h2>
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex justify-between py-3 border-b border-gray-200">
+          <span class="font-medium text-gray-700">{lang === 'en' ? 'Company Name' : '公司名称'}</span>
+          <span class="text-gray-600">Foshan Zhongfayijia Furniture Co., Ltd.</span>
+        </div>
+        <div class="flex justify-between py-3 border-b border-gray-200">
+          <span class="font-medium text-gray-700">{lang === 'en' ? 'Email' : '邮箱'}</span>
+          <a href="mailto:brige_liao@zhongfachair.com" class="text-accent hover:underline">brige_liao@zhongfachair.com</a>
+        </div>
+        <div class="flex justify-between py-3 border-b border-gray-200">
+          <span class="font-medium text-gray-700">{lang === 'en' ? 'Phone' : '电话'}</span>
+          <a href="tel:+86-13549962267" class="text-accent hover:underline">+86-13549962267</a>
+        </div>
+        <div class="flex justify-between py-3 border-b border-gray-200">
+          <span class="font-medium text-gray-700">{lang === 'en' ? 'Address' : '地址'}</span>
+          <span class="text-gray-600 text-right max-w-md">{t('contact.address')}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
